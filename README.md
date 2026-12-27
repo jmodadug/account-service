@@ -13,7 +13,7 @@ Java 21 · Spring Boot 4 · Gradle · PostgreSQL · Liquibase
 | `POST /v1/auth/otp/send` | open | Text a 6-digit login code to a US phone number |
 | `POST /v1/auth/otp/verify` | open | Check the code → the user. Creates the account on first login (`newUser: true`) |
 | `GET /v1/profile` | `X-User-Id` | The signed-in user, with driver info if they drive |
-| `PATCH /v1/profile` | `X-User-Id` | Set first and last name (finishes sign-up), email, optional gender |
+| `PATCH /v1/profile` | `X-User-Id` | Set first name, last name and email (together they finish sign-up), optional gender |
 | `GET/POST /v1/saved-places`, `DELETE …/{id}` | `X-User-Id` | Home, Work and other shortcuts (max 10) |
 | `POST /v1/driver` | `X-User-Id` | Apply to drive (`{"plan":"PRO"}` or COMMISSION) |
 | `PUT /v1/driver/plan` | `X-User-Id` | Switch plan |
@@ -134,7 +134,7 @@ Hibernate only validates the schema (`ddl-auto: validate`).
 
 ### Driver sign-up and approval
 
-1. Rider account (phone + code, first and last name) → `POST /v1/driver` → driver profile **PENDING**.
+1. Rider account (phone + code, first name, last name, email) → `POST /v1/driver` → driver profile **PENDING**.
 2. Add a vehicle and upload 5 documents: `LICENSE`, `INSURANCE`, `REGISTRATION` (each with `expiresOn`),
    `VEHICLE_PHOTO` (plate visible) and `PROFILE_PHOTO`. Files: JPEG, PNG or PDF (photos JPEG/PNG), 10 MB max.
    A new upload of the same type replaces the old one.

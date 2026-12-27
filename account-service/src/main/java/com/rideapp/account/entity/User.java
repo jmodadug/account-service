@@ -89,8 +89,13 @@ public class User {
     }
 
     /** True once the user has told us their first and last name (sign-up finished). */
+    /** Sign-up is finished: first name, last name and email are set (the phone is verified at login). */
     public boolean isProfileComplete() {
-        return firstName != null && !firstName.isBlank() && lastName != null && !lastName.isBlank();
+        return notBlank(firstName) && notBlank(lastName) && notBlank(email);
+    }
+
+    private static boolean notBlank(String value) {
+        return value != null && !value.isBlank();
     }
 
     public boolean isAdmin() {
