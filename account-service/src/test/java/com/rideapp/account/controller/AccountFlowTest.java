@@ -109,7 +109,13 @@ class AccountFlowTest {
                 .andExpect(jsonPath("$.profileComplete").value(false));   // last name still missing
         mvc.perform(patch("/v1/profile").header(USER_ID, userId)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"lastName\":\"Ortiz\"}"))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.profileComplete").value(false));   // email still missing
+        mvc.perform(patch("/v1/profile").header(USER_ID, userId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"sam." + phone.substring(2) + "@example.com\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.profileComplete").value(true));
 
         mvc.perform(get("/v1/profile").header(USER_ID, userId))
                 .andExpect(status().isOk())
@@ -159,7 +165,8 @@ class AccountFlowTest {
         mvc.perform(post("/v1/driver").header(USER_ID, userId))
                 .andExpect(status().isBadRequest());
         mvc.perform(patch("/v1/profile").header(USER_ID, userId)
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"firstName\":\"Alex\",\"lastName\":\"Rivera\"}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"firstName\":\"Alex\",\"lastName\":\"Rivera\","
+                                + "\"email\":\"alex." + UUID.randomUUID() + "@example.com\"}"))
                 .andExpect(status().isOk());
 
         mvc.perform(post("/v1/driver").header(USER_ID, userId)
@@ -357,7 +364,8 @@ class AccountFlowTest {
         String phone = randomPhone();
         String userId = login(phone, sendCode(phone));
         mvc.perform(patch("/v1/profile").header(USER_ID, userId).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"firstName\":\"Jo\",\"lastName\":\"Driver\"}"))
+                        .content("{\"firstName\":\"Jo\",\"lastName\":\"Driver\","
+                                + "\"email\":\"jo." + UUID.randomUUID() + "@example.com\"}"))
                 .andExpect(status().isOk());
         mvc.perform(post("/v1/driver").header(USER_ID, userId)).andExpect(status().isOk());
         String plate = "D" + ThreadLocalRandom.current().nextInt(100000, 999999);

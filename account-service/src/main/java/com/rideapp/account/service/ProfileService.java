@@ -114,7 +114,7 @@ public class ProfileService {
     public UserResponse applyToDrive(UUID userId, DriverPlan plan) {
         User user = findUser(userId);
         if (!user.isProfileComplete()) {
-            throw ApiException.badRequest("Add your first and last name before applying to drive");
+            throw ApiException.badRequest("Add your first name, last name and email before applying to drive");
         }
         if (driverProfileRepository.existsById(userId)) {
             throw ApiException.conflict("You have already applied to drive");
